@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Convertidor de Divisas</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #f2f2f2; padding: 40px; }
+    h2 { color: #333; }
+    .card { background: white; padding: 20px; width: 350px; margin: auto; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+    select, input { padding: 10px; margin: 10px; border-radius: 6px; border: 1px solid #ccc; width: 80%; }
+    button { padding: 10px 20px; background: #2c7be5; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    .resultado { margin-top: 20px; font-weight: bold; }
+    img { width: 40px; vertical-align: middle; margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Convertidor de Divisas</h2>
+    <input type="number" id="cantidad" placeholder="Cantidad en Pesos MXN">
+    <select id="moneda">
+      <option value="usd">Dólares (USD)</option>
+      <option value="eur">Euros (EUR)</option>
+      <option value="gbp">Libras (GBP)</option>
+      <option value="jpy">Yenes (JPY)</option>
+    </select>
+    <button id="convertir">Convertir</button>
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    class Convertidor {
+      constructor(cantidad, moneda) {
+        this.cantidad = cantidad;
+        this.moneda = moneda;
+        this.tasas = {
+          usd: { valor: 0.058, bandera: "https://flagcdn.com/us.svg", simbolo: "$" },
+          eur: { valor: 0.054, bandera: "https://flagcdn.com/eu.svg", simbolo: "€" },
+          gbp: { valor: 0.046, bandera: "https://flagcdn.com/gb.svg", simbolo: "£" },
+          jpy: { valor: 9.05, bandera: "https://flagcdn.com/jp.svg", simbolo: "¥" }
+        };
+      }
+
+      convertir() {
+        const tasa = this.tasas[this.moneda];
+        return this.cantidad * tasa.valor;
+      }
+
+      mostrarResultado() {
+        const tasa = this.tasas[this.moneda];
+        const resultado = this.convertir().toFixed(2);
+        document.getElementById("resultado").innerHTML = `
+          <img src="${tasa.bandera}"> 
+          ${tasa.simbolo}${resultado} ${this.moneda.toUpperCase()}
+        `;
+      }
+    }
+
+    document.getElementById("convertir").addEventListener("click", () => {
+      const cantidad = parseFloat(document.getElementById("cantidad").value);
+      const moneda = document.getElementById("moneda").value;
+      if (!cantidad) return alert("Ingresa una cantidad válida");
+      const conv = new Convertidor(cantidad, moneda);
+      conv.mostrarResultado();
+    });
+  </script>
+</body>
+</html>
